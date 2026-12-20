@@ -1,0 +1,67 @@
+[data-testid="stHeader"] { display: none; }
+[data-testid="stMainBlockContainer"] {
+    max-width: 51rem;
+    padding: clamp(1.5rem, 5vh, 4rem) 1.25rem 3rem;
+}
+[data-testid="stAppViewContainer"] h1 {
+    font-size: clamp(1.55rem, 5vw, 2.2rem);
+    letter-spacing: -.03em;
+    padding: 0;
+}
+[role="tablist"] { gap: 1.6rem; }
+[role="tab"] p { font-size: 1rem; font-weight: 600; }
+[role="tab"][aria-selected="false"] { color: #666; }
+[role="tabpanel"] { padding-top: 1.2rem; }
+[data-testid="stCaptionContainer"] p,
+.st-key-profiles button p,
+.st-key-profiles input,
+.st-key-profiles input::placeholder { font-size: 1rem; }
+[data-testid="stCaptionContainer"],
+[data-testid="stCaptionContainer"] p { color: #505050 !important; opacity: 1; }
+.st-key-profiles button { white-space: nowrap; }
+.st-key-profiles > [data-testid="stLayoutWrapper"]:has(.st-key-custom_id) {
+    min-width: min(100%, 13.75rem);
+}
+.st-key-profiles [data-testid="stHorizontalBlock"] { align-items: center; }
+@media (max-width: 690px) {
+    .st-key-profiles button { padding-inline: .5rem; }
+}
+
+.films {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+    line-height: 1.35;
+    font-variant-numeric: tabular-nums;
+    text-align: left;
+}
+.films :is(td, th) {
+    border: 0;
+    padding: .7rem .45rem;
+    vertical-align: middle;
+}
+.films tr { border-bottom: 1px solid #e6e6e6; }
+.films thead tr { border-color: #222; }
+.films thead th, .films .rank, .films .genres {
+    color: #606060;
+    font-weight: 400;
+}
+.films .rank { padding-left: 0; width: 2rem; }
+.films .genres { width: 38%; }
+.films .score { text-align: right; padding-right: 0; }
+.films tbody :is(th, .score) { font-weight: 600; }
+.films tbody tr:hover { background: #f7f7f7; }
+
+/* Keep titles and ratings together on narrow screens and in the history popover. */
+[data-testid="stHtml"] { container-type: inline-size; }
+@container (max-width: 36rem) {
+    .films tr {
+        display: grid;
+        grid-template-columns: 1.8rem 1fr auto;
+        padding: .45rem 0;
+    }
+    .films :is(td, th) { padding: 0; }
+    .films .genres { grid-area: 2 / 2 / 3 / -1; width: auto; margin-top: .2rem; }
+    .films thead .genres { display: none; }
+    .films .score { grid-column: 3; padding-left: .4rem; }
+}
